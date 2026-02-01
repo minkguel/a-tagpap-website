@@ -72,6 +72,14 @@ const Footer = () => {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  to="/privatlivspolitik"
+                  className="text-white/70 hover:text-accent transition-colors"
+                >
+                  Privatlivspolitik
+                </Link>
+              </li>
             </ul>
           </div>
 

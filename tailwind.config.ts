@@ -137,7 +137,7 @@ export default {
         "scale-in": "scale-in 0.4s ease-out forwards",
         "slide-in-bottom": "slide-in-bottom 0.5s ease-out forwards",
         "float": "float 3s ease-in-out infinite",
-        "pulse-soft": "pulse-soft 2s ease-in-out infinite",
+        "pulse-soft": "pulse-soft 4s ease-in-out infinite",
       },
     },
   },

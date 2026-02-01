@@ -1,22 +1,20 @@
-// Site-wide content configuration for aTag ApS
+// Site-wide content configuration for a tagpap ApS
 // Edit this file to update content across the website
 
 export const siteConfig = {
-  name: "aTag ApS",
+  name: "A Tagpap ApS",
   tagline: "Professionel Tagekspert",
   description: "Vi er specialister i tagløsninger af højeste kvalitet. Med mange års erfaring leverer vi professionelt håndværk til private og erhverv i hele Danmark.",
-  phone: "+45 12 34 56 78",
+  phone: "+45 22392027",
   email: "info@atag.dk",
   address: {
-    street: "Tagvej 123",
-    city: "4000 Roskilde",
+    street: "Pedersborg Torv 5",
+    city: "4180 Sorø",
     country: "Danmark"
   },
-  cvr: "12345678",
+  cvr: "41024194",
   social: {
-    facebook: "https://facebook.com/atagaps",
-    instagram: "https://instagram.com/atagaps",
-    linkedin: "https://linkedin.com/company/atagaps"
+    facebook: "https://www.facebook.com/profile.php?id=61555746993124"
   }
 };
 
@@ -68,7 +66,7 @@ export const services = [
 ];
 
 export const stats = [
-  { value: "25+", label: "Års erfaring" },
+  { value: "20+", label: "Års erfaring" },
   { value: "1500+", label: "Projekter udført" },
   { value: "100%", label: "Kundetilfredshed" },
   { value: "10", label: "Års garanti" }
@@ -97,23 +95,32 @@ export const testimonials = [
 
 export const team = [
   {
-    name: "Thomas Jensen",
-    role: "Direktør & Grundlægger",
-    bio: "Med over 25 års erfaring i branchen grundlagde Thomas aTag ApS med en vision om at levere tagløsninger af højeste kvalitet.",
-    image: "/team/thomas.jpg"
+    name: "Anders Sabransky",
+    role: "Tagdækker",
+    image: "/team/anders.jpg",
+    phone: ""
   },
   {
-    name: "Marie Hansen",
-    role: "Projektleder",
-    bio: "Marie sikrer at alle projekter kører glat og at kunderne altid er tilfredse. Hun har været med siden starten.",
-    image: "/team/marie.jpg"
+    name: "Mathias Wass Bolander",
+    role: "Tagdækker",
+    image: "/team/mathias.jpg",
+    phone: ""
   },
   {
-    name: "Peter Sørensen",
-    role: "Tagdækker Svend",
-    bio: "Peter er vores dygtigste tagdækker med bronzemedalje fra DM i Skills 2020. Han sikrer kvalitet i hver eneste detalje.",
-    achievements: ["DM Skills Bronze 2020"],
-    image: "/team/peter.jpg"
+    name: "Rung-Arun Petersen",
+    role: "Kundeservice",
+    image: "/team/rung.jpg",
+    phone: ""
+  },
+  {
+    name: "Patrick Feilberg",
+    role: "Tagdækker",
+    image: "/team/patrick.jpg"
+  },
+  {
+    name: "Sergei Cheban",
+    role: "Arbejdsmand",
+    image: "/team/sergei.jpg"
   }
 ];
 

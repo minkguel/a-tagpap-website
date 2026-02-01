@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -6,8 +8,6 @@
    Colors inspired by logo: Navy, Gold/Bronze, Clean whites
    Style: Nordic minimalism, professional, trustworthy
 */
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
 
 @layer base {
   :root {
@@ -131,7 +131,12 @@
     font-family: 'Inter', sans-serif;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: 'Inter', sans-serif;
     @apply font-semibold tracking-tight;
   }
@@ -142,6 +147,7 @@
 }
 
 @layer components {
+
   /* Hero overlay gradient */
   .hero-overlay {
     background: var(--gradient-hero);
@@ -151,6 +157,7 @@
   .gold-underline {
     position: relative;
   }
+
   .gold-underline::after {
     content: '';
     position: absolute;
@@ -166,6 +173,7 @@
   .card-hover {
     @apply transition-all duration-300;
   }
+
   .card-hover:hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow-lg);
@@ -175,6 +183,7 @@
   .btn-gold-glow {
     box-shadow: var(--shadow-gold);
   }
+
   .btn-gold-glow:hover {
     box-shadow: 0 6px 30px hsl(43 55% 55% / 0.4);
   }
@@ -193,9 +202,11 @@
   .img-zoom {
     @apply overflow-hidden;
   }
+
   .img-zoom img {
     @apply transition-transform duration-500;
   }
+
   .img-zoom:hover img {
     transform: scale(1.05);
   }
@@ -204,10 +215,12 @@
   .link-underline {
     @apply relative inline-block;
   }
+
   .link-underline::after {
     content: '';
     @apply absolute bottom-0 left-0 w-0 h-0.5 bg-accent transition-all duration-300;
   }
+
   .link-underline:hover::after {
     @apply w-full;
   }
@@ -229,10 +242,25 @@
 }
 
 @layer utilities {
+
   /* Animation delays */
-  .animation-delay-100 { animation-delay: 100ms; }
-  .animation-delay-200 { animation-delay: 200ms; }
-  .animation-delay-300 { animation-delay: 300ms; }
-  .animation-delay-400 { animation-delay: 400ms; }
-  .animation-delay-500 { animation-delay: 500ms; }
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+
+  .animation-delay-500 {
+    animation-delay: 500ms;
+  }
 }

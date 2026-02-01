@@ -14,14 +14,19 @@ const ContactForm = () => {
     email: "",
     phone: "",
     message: "",
+    consent: false,
   });
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
+    const value = e.target.type === "checkbox"
+      ? (e.target as HTMLInputElement).checked
+      : e.target.value;
+
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value,
+      [e.target.name]: value,
     });
   };
 
@@ -42,6 +47,7 @@ const ContactForm = () => {
       email: "",
       phone: "",
       message: "",
+      consent: false,
     });
     setIsLoading(false);
   };
@@ -101,6 +107,21 @@ const ContactForm = () => {
           rows={5}
           className="resize-none"
         />
+      </div>
+
+      <div className="flex items-start gap-3 pt-2">
+        <input
+          type="checkbox"
+          id="consent"
+          name="consent"
+          checked={formData.consent}
+          onChange={handleChange}
+          required
+          className="mt-1 w-4 h-4 rounded border-gray-300 text-accent focus:ring-accent"
+        />
+        <Label htmlFor="consent" className="text-sm text-muted-foreground font-normal leading-tight cursor-pointer">
+          Jeg accepterer <a href="/privatlivspolitik" target="_blank" className="text-accent hover:underline">privatlivspolitikken</a> og giver samtykke til, at aTag ApS må opbevare og behandle mine oplysninger til at besvare min henvendelse.
+        </Label>
       </div>
 
       <Button

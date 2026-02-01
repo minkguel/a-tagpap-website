@@ -126,8 +126,13 @@ const OmOs = () => {
                 key={index}
                 className="bg-card rounded-xl overflow-hidden border border-border card-hover"
               >
-                <div className="aspect-[4/3] bg-secondary flex items-center justify-center">
-                  <Users className="w-16 h-16 text-muted-foreground/30" />
+                <div className="aspect-[2/3] bg-secondary overflow-hidden">
+                  <img
+                    src={member.image}
+                    alt={member.name}
+                    className={`w-full h-full ${member.name.includes("Rung") ? "object-contain" : "object-cover"
+                      }`}
+                  />
                 </div>
                 <div className="p-6">
                   <h3 className="text-xl font-semibold text-foreground mb-1">
@@ -136,56 +141,7 @@ const OmOs = () => {
                   <div className="text-accent font-medium text-sm mb-3">
                     {member.role}
                   </div>
-                  <p className="text-muted-foreground text-sm leading-relaxed mb-4">
-                    {member.bio}
-                  </p>
-                  {member.achievements && (
-                    <div className="flex flex-wrap gap-2">
-                      {member.achievements.map((achievement, i) => (
-                        <span
-                          key={i}
-                          className="inline-flex items-center gap-1 bg-accent/10 text-accent text-xs font-medium px-3 py-1 rounded-full"
-                        >
-                          <Award className="w-3 h-3" />
-                          {achievement}
-                        </span>
-                      ))}
-                    </div>
-                  )}
                 </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Achievements Section */}
-      <section className="section-padding bg-secondary">
-        <div className="container-custom">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-accent font-semibold text-sm uppercase tracking-wider mb-4 block">
-              Anerkendelser
-            </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
-              Certificeringer & <span className="text-gradient-gold">priser</span>
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {achievements.map((achievement, index) => (
-              <div
-                key={index}
-                className="bg-card rounded-xl p-8 border border-border text-center card-hover"
-              >
-                <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center mx-auto mb-6">
-                  <Award className="w-8 h-8 text-accent" />
-                </div>
-                <h3 className="text-xl font-semibold text-foreground mb-3">
-                  {achievement.title}
-                </h3>
-                <p className="text-muted-foreground">
-                  {achievement.description}
-                </p>
               </div>
             ))}
           </div>

@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/data/siteContent";
-import heroBg from "@/assets/hero-bg.jpg";
 
 const Hero = () => {
   return (
@@ -10,11 +9,11 @@ const Hero = () => {
       {/* Background Image */}
       <div className="absolute inset-0">
         <img
-          src={heroBg}
+          src="/backgrounds/baggrund.jpg"
           alt="Professionelt tagarbejde"
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 hero-overlay" />
+        <div className="absolute inset-0 bg-black/50" />
       </div>
 
       {/* Content */}
@@ -23,7 +22,7 @@ const Hero = () => {
           {/* Badge */}
           <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 mb-8 animate-fade-in">
             <span className="w-2 h-2 bg-accent rounded-full animate-pulse-soft" />
-            <span className="text-sm font-medium">Professionel Tagekspert siden 1999</span>
+            <span className="text-sm font-medium">Professionelle Tageksperter</span>
           </div>
 
           {/* Heading */}

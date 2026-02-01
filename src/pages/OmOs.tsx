@@ -1,8 +1,8 @@
-import { Award, Users, Clock, Heart } from "lucide-react";
+import { Award, Users, Clock, Heart, Phone } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import PageHero from "@/components/shared/PageHero";
 import CTA from "@/components/home/CTA";
-import { team, achievements } from "@/data/siteContent";
+import { team } from "@/data/siteContent";
 
 const values = [
   {
@@ -32,8 +32,8 @@ const OmOs = () => {
     <Layout>
       <PageHero
         badge="Om Os"
-        title="Professionelt håndværk siden 1999"
-        subtitle="Vi er en familieejet virksomhed med passion for kvalitetstagløsninger. Læs mere om vores historie, værdier og det team der står bag."
+        title="Professionelle Tageksperter"
+        subtitle="Vi er en familieejet virksomhed med passion for kvalitetstagløsninger."
       />
 
       {/* Story Section */}
@@ -49,24 +49,23 @@ const OmOs = () => {
               </h2>
               <div className="space-y-4 text-muted-foreground leading-relaxed">
                 <p>
-                  aTag ApS blev grundlagt i 1999 af Thomas Jensen med en simpel vision: at levere tagløsninger af højeste kvalitet med personlig service.
+                  A Tagpap ApS blev grundlagt i med en simpel vision: At levere tagløsninger af højeste kvalitet med personlig service.
                 </p>
                 <p>
                   Fra starten som en lille virksomhed er vi vokset til et team af dedikerede fagfolk, der deler den samme passion for godt håndværk. Vores rejse har været præget af hårdt arbejde, kontinuerlig læring og en urokkelig forpligtelse til vores kunder.
                 </p>
                 <p>
-                  I dag er vi stolte af at være en af regionens mest betroede tagvirksomheder med over 1500 gennemførte projekter. Vores succes bygger på et fundament af kvalitet, pålidelighed og ægte kundefokus.
+                  Vores rejse fortsætter nu som A Tagpap & Søn. Med sønnens indtræden i virksomheden styrker vi vores fundament som familiefirma og bygger videre på den passion for kvalitet og personlig service, som har været vores kendetegn fra dag ét.
                 </p>
               </div>
             </div>
             <div className="relative">
               <div className="aspect-square bg-secondary rounded-2xl overflow-hidden">
-                <div className="w-full h-full bg-primary/5 flex items-center justify-center">
-                  <div className="text-center p-8">
-                    <div className="text-6xl font-bold text-accent mb-2">25+</div>
-                    <div className="text-lg text-muted-foreground">Års erfaring</div>
-                  </div>
-                </div>
+                <img
+                  src="/about/omos.jpg"
+                  alt="A Tagpap & Søn team"
+                  className="w-full h-full object-cover"
+                />
               </div>
               {/* Decorative element */}
               <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-accent/10 rounded-2xl -z-10" />
@@ -116,7 +115,7 @@ const OmOs = () => {
               Mød <span className="text-gradient-gold">holdet</span>
             </h2>
             <p className="text-muted-foreground text-lg">
-              Bag aTag ApS står et dedikeret team af fagfolk med mange års erfaring i branchen.
+              Bag A Tagpap & Søn står et dedikeret team af fagfolk med mange års erfaring i branchen.
             </p>
           </div>
 
@@ -132,6 +131,7 @@ const OmOs = () => {
                     alt={member.name}
                     className={`w-full h-full ${member.name.includes("Rung") ? "object-contain" : "object-cover"
                       }`}
+                    style={{ imageRendering: 'auto' }}
                   />
                 </div>
                 <div className="p-6">
@@ -141,6 +141,15 @@ const OmOs = () => {
                   <div className="text-accent font-medium text-sm mb-3">
                     {member.role}
                   </div>
+                  {member.phone && (
+                    <a
+                      href={`tel:${member.phone}`}
+                      className="inline-flex items-center gap-2 text-muted-foreground hover:text-accent transition-colors text-sm"
+                    >
+                      <Phone className="w-4 h-4" />
+                      {member.phone}
+                    </a>
+                  )}
                 </div>
               </div>
             ))}

@@ -1,12 +1,12 @@
-// Site-wide content configuration for a tagpap ApS
+// Site-wide content configuration for A Tagpap ApS
 // Edit this file to update content across the website
 
 export const siteConfig = {
-  name: "A Tagpap ApS",
-  tagline: "Professionel Tagekspert",
-  description: "Vi er specialister i tagløsninger af højeste kvalitet. Med mange års erfaring leverer vi professionelt håndværk til private og erhverv i hele Danmark.",
-  phone: "+45 22392027",
-  email: "info@atag.dk",
+  name: "A Tagpap & Søn ",
+  tagline: "Professionelle Tageksperter",
+  description: "Vi er specialister i tagpapløsninger af højeste kvalitet. Med mange års erfaring leverer vi professionelt håndværk til private og erhverv i hele Danmark.",
+  phone: "+45 22 93 99 29",
+  email: "a-tagpap@outlook.dk",
   address: {
     street: "Pedersborg Torv 5",
     city: "4180 Sorø",
@@ -22,74 +22,66 @@ export const navigation = [
   { name: "Forside", href: "/" },
   { name: "Om Os", href: "/om-os" },
   { name: "Projekter", href: "/projekter" },
-  { name: "Karriere", href: "/karriere" },
+  { name: "Job", href: "/job" },
   { name: "Kontakt", href: "/kontakt" }
 ];
 
 export const services = [
   {
-    id: "tagpap",
-    title: "Tagpap",
-    description: "Professionel tagpapbelægning med garanti. Vi arbejder med de bedste materialer for lang holdbarhed.",
-    icon: "Shield"
-  },
-  {
-    id: "tagdaekning",
-    title: "Tagdækning",
-    description: "Komplet tagdækning til alle typer ejendomme. Fra små private hjem til store erhvervsbyggerier.",
-    icon: "Home"
+    id: "fladttag",
+    title: "Fladt tag",
+    description: "Vi har stor erfaring med at lægge flade tage, og vi kan hjælpe dig med at finde den helt rigtige løsning til dit tag",
+    image: "/projects/fladttag/fladttag.jpg"
   },
   {
     id: "listedaekning",
     title: "Listedækning",
     description: "Traditionel listedækning udført af erfarne håndværkere med øje for kvalitet og detaljer.",
-    icon: "Layers"
+    image: "/projects/listedaekning/listedaekning.jpg"
   },
   {
     id: "glatdaekning",
     title: "Glatdækning",
     description: "Moderne glatdækning der giver et stilrent og holdbart resultat til dit tag.",
-    icon: "Square"
+    image: "/projects/glatdaekning/glatdaekning.jpg"
   },
   {
-    id: "reparation",
-    title: "Tagreparation",
-    description: "Hurtig og pålidelig reparation af alle typer tagskader. Vi står klar når uheldet er ude.",
-    icon: "Wrench"
+    id: "sedumtag",
+    title: "Sedumtag / Grønt Tag",
+    description: "Et sedumtag er et levende tagdække af hårdføre stenurt-planter, der effektivt absorberer regnvand, forbedrer bygningens isolering og skaber bedre vilkår for biodiversiteten.",
+    image: "/projects/sedumtag/sedumtag.jpg"
   },
   {
-    id: "inspektion",
-    title: "Taginspektion",
-    description: "Grundig inspektion og vurdering af dit tags tilstand med detaljeret rapport.",
-    icon: "Search"
+    id: "tagisolering",
+    title: "Tagisolering",
+    description: "Vi tilbyder professionel tagisolering der kan spare dig for mange penge på varmeregningen.",
+    image: "/projects/tagisolering/tagisolering.jpg"
+  },
+  {
+    id: "tagservice",
+    title: "Tagservice",
+    description: "Vi tilbyder professionel tagservice, som taginspektion, tagrens og tagreparation.",
+    image: "/projects/tagservice/tagservice.jpg"
   }
 ];
 
 export const stats = [
   { value: "20+", label: "Års erfaring" },
-  { value: "1500+", label: "Projekter udført" },
-  { value: "100%", label: "Kundetilfredshed" },
-  { value: "10", label: "Års garanti" }
+  { value: "100%", label: "Kundetilfredshed" }
 ];
 
 export const testimonials = [
   {
-    quote: "aTag leverede et fantastisk resultat på vores nye tag. Professionelt arbejde fra start til slut, og de overholdt tidsplanen præcist.",
-    author: "Lars Andersen",
-    role: "Privat kunde, Roskilde",
-    rating: 5
+    quote: "Vi fik lagt nyt tagpap af høj kvalitet på vores hus i Sorø, og vi kunne ikke være mere tilfredse med resultatet. A Tagpap leverede en professionel service fra start til slut, og vi kan varmt anbefale dem til alle, der har brug for tagdækning.",
+    author: "Mette Hansen"
   },
   {
-    quote: "Vi har brugt aTag til flere projekter, og de leverer altid kvalitetsarbejde. Kan varmt anbefales til alle tagopgaver.",
-    author: "Mette Christensen",
-    role: "Ejendomsadministrator",
-    rating: 5
+    quote: "A Tagpap er et pålideligt og dygtigt tagdækningsfirma. De var hurtige til at reagere på vores henvendelse, gav os en fair pris og udførte arbejdet til perfektion. Vi er meget glade for vores nye tag og takker A Tagpap for deres fantastiske arbejde.",
+    author: "Michael Pedersen"
   },
   {
-    quote: "Fra tilbud til færdigt tag var kommunikationen i top. Prisen var fair, og resultatet oversteg vores forventninger.",
-    author: "Henrik Nielsen",
-    role: "Privat kunde, København",
-    rating: 5
+    quote: "Efter at have fået anbefalet A Tagpap af en ven, kontaktede vi dem for at få udskiftet vores gamle tagpap. Vi blev imponeret over deres professionalisme, effektivitet og ikke mindst det flotte resultat. Vi vil helt sikkert benytte os af deres tjenester igen i fremtiden.",
+    author: "Louise Nielsen"
   }
 ];
 
@@ -98,19 +90,13 @@ export const team = [
     name: "Anders Sabransky",
     role: "Tagdækker",
     image: "/team/anders.jpg",
-    phone: ""
+    phone: "+45 22 39 20 27"
   },
   {
     name: "Mathias Wass Bolander",
     role: "Tagdækker",
     image: "/team/mathias.jpg",
-    phone: ""
-  },
-  {
-    name: "Rung-Arun Petersen",
-    role: "Kundeservice",
-    image: "/team/rung.jpg",
-    phone: ""
+    phone: "+45 30 52 74 87"
   },
   {
     name: "Patrick Feilberg",
@@ -121,21 +107,12 @@ export const team = [
     name: "Sergei Cheban",
     role: "Arbejdsmand",
     image: "/team/sergei.jpg"
-  }
-];
-
-export const achievements = [
-  {
-    title: "DM Skills Bronze 2020",
-    description: "Vores tagdækker Peter Sørensen vandt bronze ved DM i Skills 2020"
   },
   {
-    title: "Certificeret virksomhed",
-    description: "Vi er certificeret i de nyeste tagbelægningsmetoder"
-  },
-  {
-    title: "Miljøbevidst",
-    description: "Vi arbejder bæredygtigt og genbruger materialer hvor muligt"
+    name: "Rung-Arun Petersen",
+    role: "Kundeservice",
+    image: "/team/rung.jpg",
+    phone: `${siteConfig.phone}`
   }
 ];
 
@@ -182,67 +159,49 @@ export const jobOpenings = [
 
 export const projectCategories = [
   { id: "all", name: "Alle projekter" },
-  { id: "tagpap", name: "Tagpap" },
-  { id: "tagdaekning", name: "Tagdækning" },
+  { id: "fladttag", name: "Fladt tag" },
   { id: "listedaekning", name: "Listedækning" },
   { id: "glatdaekning", name: "Glatdækning" },
-  { id: "erhverv", name: "Erhverv" },
-  { id: "privat", name: "Privat" }
+  { id: "tagisolering", name: "Tagisolering" },
+  { id: "tagservice", name: "Tagservice" },
+  { id: "sedumtag", name: "Sedumtag / Grønt tag" }
 ];
 
 export const projects = [
-  {
-    id: 1,
-    title: "Villa i Roskilde",
-    category: ["privat", "tagpap"],
-    description: "Komplet nyt tagpaptag på villa fra 1960'erne. Inklusiv isolering og nye tagrender.",
-    images: ["/projects/project1.jpg"],
-    year: "2024",
-    location: "Roskilde"
-  },
-  {
-    id: 2,
-    title: "Erhvervsbygning Køge",
-    category: ["erhverv", "tagpap"],
-    description: "1200 m² tagpap på lagerbygning. Udført på kun 2 uger.",
-    images: ["/projects/project2.jpg"],
-    year: "2024",
-    location: "Køge"
-  },
-  {
-    id: 3,
-    title: "Sommerhus Gilleleje",
-    category: ["privat", "listedaekning"],
-    description: "Traditionel listedækning på charmerende sommerhus ved kysten.",
-    images: ["/projects/project3.jpg"],
-    year: "2023",
-    location: "Gilleleje"
-  },
-  {
-    id: 4,
-    title: "Rækkehuse Holbæk",
-    category: ["privat", "glatdaekning"],
-    description: "Glatdækning på 8 rækkehuse. Koordineret projekt med andelsboligforening.",
-    images: ["/projects/project4.jpg"],
-    year: "2023",
-    location: "Holbæk"
-  },
-  {
-    id: 5,
-    title: "Kontorbygning København",
-    category: ["erhverv", "tagdaekning"],
-    description: "Komplet tagdækning på moderne kontorbygning i Københavns centrum.",
-    images: ["/projects/project5.jpg"],
-    year: "2023",
-    location: "København"
-  },
-  {
-    id: 6,
-    title: "Historisk ejendom Helsingør",
-    category: ["privat", "listedaekning"],
-    description: "Renovering af historisk tag med fokus på bevarelse af original stil.",
-    images: ["/projects/project6.jpg"],
-    year: "2022",
-    location: "Helsingør"
-  }
+  // Fladt tag projects (7 images)
+  { id: 1, category: ["fladttag"], images: ["/projects/fladttag/fladttag.jpg"] },
+  { id: 2, category: ["fladttag"], images: ["/projects/fladttag/fladttag2.jpg"] },
+  { id: 3, category: ["fladttag"], images: ["/projects/fladttag/fladttag3.jpg"] },
+  { id: 4, category: ["fladttag"], images: ["/projects/fladttag/fladttag4.jpg"] },
+  { id: 5, category: ["fladttag"], images: ["/projects/fladttag/fladttag5.jpg"] },
+  { id: 6, category: ["fladttag"], images: ["/projects/fladttag/fladttag6.jpg"] },
+  { id: 7, category: ["fladttag"], images: ["/projects/fladttag/fladttag7.jpg"] },
+
+  // Listedækning projects (13 images)
+  { id: 8, category: ["listedaekning"], images: ["/projects/listedaekning/listedaekning.jpg"] },
+  { id: 9, category: ["listedaekning"], images: ["/projects/listedaekning/listedaekning2.jpg"] },
+  { id: 10, category: ["listedaekning"], images: ["/projects/listedaekning/listedaekning3.jpg"] },
+  { id: 11, category: ["listedaekning"], images: ["/projects/listedaekning/listedaekning4.jpg"] },
+  { id: 12, category: ["listedaekning"], images: ["/projects/listedaekning/listedaekning5.jpg"] },
+  { id: 13, category: ["listedaekning"], images: ["/projects/listedaekning/listedaekning6.jpg"] },
+  { id: 14, category: ["listedaekning"], images: ["/projects/listedaekning/listedaekning7.jpg"] },
+  { id: 15, category: ["listedaekning"], images: ["/projects/listedaekning/listedaekning8.jpg"] },
+  { id: 16, category: ["listedaekning"], images: ["/projects/listedaekning/listedaekning9.jpg"] },
+  { id: 17, category: ["listedaekning"], images: ["/projects/listedaekning/listedaekning10.jpg"] },
+  { id: 18, category: ["listedaekning"], images: ["/projects/listedaekning/listedaekning11.jpg"] },
+  { id: 19, category: ["listedaekning"], images: ["/projects/listedaekning/listedaekning12.jpg"] },
+  { id: 20, category: ["listedaekning"], images: ["/projects/listedaekning/listedaekning13.jpg"] },
+
+  // Glatdækning projects (2 images)
+  { id: 21, category: ["glatdaekning"], images: ["/projects/glatdaekning/glatdaekning.jpg"] },
+  { id: 22, category: ["glatdaekning"], images: ["/projects/glatdaekning/glatdaekning2.jpg"] },
+
+  // Sedumtag projects (1 image)
+  { id: 23, category: ["sedumtag"], images: ["/projects/sedumtag/sedumtag.jpg"] },
+
+  // Tagisolering projects (1 image)
+  { id: 24, category: ["tagisolering"], images: ["/projects/tagisolering/tagisolering.jpg"] },
+
+  // Tagservice projects (1 image)
+  { id: 25, category: ["tagservice"], images: ["/projects/tagservice/tagservice.jpg"] }
 ];

@@ -24,7 +24,7 @@ const FloatingContact = () => {
         className={cn(
           "w-14 h-14 rounded-full bg-accent shadow-gold flex items-center justify-center",
           "hover:scale-110 transition-transform duration-200",
-          "text-accent-foreground animate-pulse-soft"
+          "text-accent-foreground"
         )}
         aria-label="Ring til os"
       >

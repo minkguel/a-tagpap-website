@@ -39,18 +39,18 @@ const Header = () => {
           <Link to="/" className="flex items-center gap-3 group">
             <img
               src={logo}
-              alt="aTag ApS Logo"
-              className="h-12 w-12 rounded-full object-cover transition-transform duration-300 group-hover:scale-105"
+              alt="A Tagpap"
+              className="h-16 w-16 rounded-full object-cover transition-transform duration-300 group-hover:scale-105"
             />
             <div className="hidden sm:block">
               <span className={cn(
-                "font-bold text-lg transition-colors",
+                "font-bold text-xl transition-colors",
                 scrolled ? "text-primary" : "text-white"
               )}>
                 {siteConfig.name}
               </span>
               <span className={cn(
-                "block text-xs transition-colors",
+                "block text-sm transition-colors",
                 scrolled ? "text-muted-foreground" : "text-white/80"
               )}>
                 {siteConfig.tagline}

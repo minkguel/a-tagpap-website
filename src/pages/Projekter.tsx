@@ -1,5 +1,6 @@
-import { useState } from "react";
-import { MapPin, Calendar, X } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { useSearchParams } from "react-router-dom";
+import { X } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import PageHero from "@/components/shared/PageHero";
 import CTA from "@/components/home/CTA";
@@ -8,14 +9,28 @@ import { cn } from "@/lib/utils";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 
 const Projekter = () => {
+  const [searchParams] = useSearchParams();
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedProject, setSelectedProject] = useState<typeof projects[0] | null>(null);
+  const filterSectionRef = useRef<HTMLDivElement>(null);
+
+  // Read category from URL query parameter on mount and scroll to filters
+  useEffect(() => {
+    const categoryFromUrl = searchParams.get("category");
+    if (categoryFromUrl) {
+      setSelectedCategory(categoryFromUrl);
+      // Scroll to filter section after a short delay to ensure page is loaded
+      setTimeout(() => {
+        filterSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 100);
+    }
+  }, [searchParams]);
 
   const filteredProjects = selectedCategory === "all"
     ? projects
     : projects.filter((project) =>
-        project.category.includes(selectedCategory)
-      );
+      project.category.includes(selectedCategory)
+    );
 
   return (
     <Layout>
@@ -29,7 +44,7 @@ const Projekter = () => {
       <section className="section-padding bg-background">
         <div className="container-custom">
           {/* Category Filter */}
-          <div className="flex flex-wrap justify-center gap-3 mb-12">
+          <div ref={filterSectionRef} className="flex flex-wrap justify-center gap-3 mb-12">
             {projectCategories.map((category) => (
               <button
                 key={category.id}
@@ -55,30 +70,20 @@ const Projekter = () => {
                 onClick={() => setSelectedProject(project)}
               >
                 <div className="aspect-[4/3] bg-secondary relative img-zoom">
-                  <div className="w-full h-full bg-primary/10 flex items-center justify-center">
-                    <span className="text-muted-foreground/50 text-sm">Billede kommer snart</span>
-                  </div>
+                  {project.images && project.images.length > 0 ? (
+                    <img
+                      src={project.images[0]}
+                      alt={`Project ${project.id}`}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-primary/10 flex items-center justify-center">
+                      <span className="text-muted-foreground/50 text-sm">Billede kommer snart</span>
+                    </div>
+                  )}
                   {/* Overlay */}
                   <div className="absolute inset-0 bg-primary/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                    <span className="text-white font-medium">Se projekt</span>
-                  </div>
-                </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-semibold text-foreground mb-2">
-                    {project.title}
-                  </h3>
-                  <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
-                    {project.description}
-                  </p>
-                  <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                    <span className="flex items-center gap-1">
-                      <MapPin className="w-4 h-4" />
-                      {project.location}
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <Calendar className="w-4 h-4" />
-                      {project.year}
-                    </span>
+                    <span className="text-white font-medium">Se billede</span>
                   </div>
                 </div>
               </div>
@@ -97,53 +102,31 @@ const Projekter = () => {
 
       {/* Project Modal */}
       <Dialog open={!!selectedProject} onOpenChange={() => setSelectedProject(null)}>
-        <DialogContent className="max-w-3xl p-0 overflow-hidden">
+        <DialogContent className="max-w-4xl p-0 overflow-hidden">
           <DialogTitle className="sr-only">
-            {selectedProject?.title}
+            Project Image
           </DialogTitle>
           {selectedProject && (
-            <>
-              <div className="aspect-video bg-secondary relative">
-                <div className="w-full h-full bg-primary/10 flex items-center justify-center">
+            <div className="relative bg-secondary">
+              {selectedProject.images && selectedProject.images.length > 0 ? (
+                <img
+                  src={selectedProject.images[0]}
+                  alt={`Project ${selectedProject.id}`}
+                  className="w-full h-auto object-contain max-h-[90vh]"
+                />
+              ) : (
+                <div className="w-full aspect-video bg-primary/10 flex items-center justify-center">
                   <span className="text-muted-foreground/50">Billede kommer snart</span>
                 </div>
-                <button
-                  onClick={() => setSelectedProject(null)}
-                  className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 flex items-center justify-center hover:bg-white transition-colors"
-                  aria-label="Luk"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-              <div className="p-8">
-                <h2 className="text-2xl font-bold text-foreground mb-2">
-                  {selectedProject.title}
-                </h2>
-                <div className="flex items-center gap-4 text-sm text-muted-foreground mb-4">
-                  <span className="flex items-center gap-1">
-                    <MapPin className="w-4 h-4" />
-                    {selectedProject.location}
-                  </span>
-                  <span className="flex items-center gap-1">
-                    <Calendar className="w-4 h-4" />
-                    {selectedProject.year}
-                  </span>
-                </div>
-                <p className="text-muted-foreground leading-relaxed mb-6">
-                  {selectedProject.description}
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {selectedProject.category.map((cat) => (
-                    <span
-                      key={cat}
-                      className="bg-accent/10 text-accent text-xs font-medium px-3 py-1 rounded-full capitalize"
-                    >
-                      {cat}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </>
+              )}
+              <button
+                onClick={() => setSelectedProject(null)}
+                className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 flex items-center justify-center hover:bg-white transition-colors"
+                aria-label="Luk"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
           )}
         </DialogContent>
       </Dialog>

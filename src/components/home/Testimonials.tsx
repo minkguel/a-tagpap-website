@@ -30,13 +30,6 @@ const Testimonials = () => {
                 <Quote className="w-5 h-5 text-accent" />
               </div>
 
-              {/* Stars */}
-              <div className="flex gap-1 mb-6">
-                {[...Array(testimonial.rating)].map((_, i) => (
-                  <Star key={i} className="w-5 h-5 fill-accent text-accent" />
-                ))}
-              </div>
-
               {/* Quote */}
               <blockquote className="text-foreground mb-6 leading-relaxed">
                 "{testimonial.quote}"
@@ -46,9 +39,6 @@ const Testimonials = () => {
               <div className="border-t border-border pt-6">
                 <div className="font-semibold text-foreground">
                   {testimonial.author}
-                </div>
-                <div className="text-muted-foreground text-sm">
-                  {testimonial.role}
                 </div>
               </div>
             </div>

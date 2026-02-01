@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Phone, Mail, MapPin, Facebook, Instagram, Linkedin } from "lucide-react";
+import { Phone, Mail, MapPin, Facebook } from "lucide-react";
 import { navigation, siteConfig } from "@/data/siteContent";
 import logo from "@/assets/logo.jpg";
 
@@ -27,35 +27,6 @@ const Footer = () => {
             <p className="text-white/70 text-sm leading-relaxed mb-6">
               {siteConfig.description}
             </p>
-            <div className="flex gap-4">
-              <a
-                href={siteConfig.social.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent hover:text-accent-foreground transition-colors"
-                aria-label="Facebook"
-              >
-                <Facebook className="w-5 h-5" />
-              </a>
-              <a
-                href={siteConfig.social.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent hover:text-accent-foreground transition-colors"
-                aria-label="Instagram"
-              >
-                <Instagram className="w-5 h-5" />
-              </a>
-              <a
-                href={siteConfig.social.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent hover:text-accent-foreground transition-colors"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="w-5 h-5" />
-              </a>
-            </div>
           </div>
 
           {/* Quick Links */}
@@ -87,12 +58,12 @@ const Footer = () => {
           <div>
             <h3 className="font-semibold text-lg mb-6 text-white">Services</h3>
             <ul className="space-y-3">
-              <li className="text-white/70">Tagpap</li>
-              <li className="text-white/70">Tagdækning</li>
+              <li className="text-white/70">Fladt tag</li>
               <li className="text-white/70">Listedækning</li>
               <li className="text-white/70">Glatdækning</li>
-              <li className="text-white/70">Tagreparation</li>
-              <li className="text-white/70">Taginspektion</li>
+              <li className="text-white/70">Sedumtag / Grønt tag</li>
+              <li className="text-white/70">Tagisolering</li>
+              <li className="text-white/70">Tagservice</li>
             </ul>
           </div>
 
@@ -137,7 +108,7 @@ const Footer = () => {
       <div className="border-t border-white/10">
         <div className="container-custom py-6 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-white/50 text-sm">
-            © {currentYear} {siteConfig.name}. Alle rettigheder forbeholdes.
+            © {currentYear} A Tagpap ApS. Alle rettigheder forbeholdes.
           </p>
           <p className="text-white/50 text-sm">
             CVR: {siteConfig.cvr}

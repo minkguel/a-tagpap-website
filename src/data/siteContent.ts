@@ -117,44 +117,7 @@ export const team = [
 ];
 
 export const jobOpenings = [
-  {
-    id: 1,
-    title: "Erfaren Tagdækker",
-    type: "Fuldtid",
-    location: "Roskilde",
-    description: "Vi søger en erfaren tagdækker til vores team. Du skal have mindst 3 års erfaring og være klar til at arbejde selvstændigt på projekter.",
-    requirements: [
-      "Mindst 3 års erfaring som tagdækker",
-      "Kørekort B",
-      "Evne til at arbejde selvstændigt",
-      "Godt humør og samarbejdsevner"
-    ],
-    benefits: [
-      "Konkurrencedygtig løn",
-      "Pension og forsikring",
-      "Firmabil",
-      "Løbende efteruddannelse"
-    ]
-  },
-  {
-    id: 2,
-    title: "Tagdækkerlærling",
-    type: "Læreplads",
-    location: "Roskilde",
-    description: "Er du klar til at starte din karriere som tagdækker? Vi tilbyder en spændende læreplads med erfarne kolleger og alsidige opgaver.",
-    requirements: [
-      "Grundforløb gennemført",
-      "Interesse for håndværk",
-      "Arbejdsomhed og pålidelighed",
-      "Ikke bange for højder"
-    ],
-    benefits: [
-      "Læreløn efter overenskomst",
-      "Dygtige kolleger",
-      "Spændende projekter",
-      "Mulighed for fastansættelse"
-    ]
-  }
+
 ];
 
 export const projectCategories = [

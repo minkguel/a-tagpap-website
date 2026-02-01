@@ -7,7 +7,7 @@ import ScrollToTop from "@/components/ScrollToTop";
 import Index from "./pages/Index";
 import OmOs from "./pages/OmOs";
 import Projekter from "./pages/Projekter";
-import Karriere from "./pages/Karriere";
+import Job from "./pages/Job";
 import Kontakt from "./pages/Kontakt";
 import Privatlivspolitik from "./pages/Privatlivspolitik";
 import NotFound from "./pages/NotFound";
@@ -25,7 +25,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/om-os" element={<OmOs />} />
           <Route path="/projekter" element={<Projekter />} />
-          <Route path="/karriere" element={<Karriere />} />
+          <Route path="/job" element={<Job />} />
           <Route path="/kontakt" element={<Kontakt />} />
           <Route path="/privatlivspolitik" element={<Privatlivspolitik />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

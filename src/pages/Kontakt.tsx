@@ -28,9 +28,9 @@ const contactInfo = [
   },
   {
     icon: Clock,
-    title: "Åbningstider",
-    value: "Man-Fre: 07:00-16:00",
-    description: "Lørdag og søndag lukket"
+    title: "Telefontid",
+    value: "Man-Fre: 07:00-15:00",
+    description: "Vores mandskab arbejder hele ugen"
   }
 ];
 
@@ -99,6 +99,38 @@ const Kontakt = () => {
                     </div>
                   </div>
                 ))}
+              </div>
+
+              {/* Outside Phone Hours Contact */}
+              <div className="mt-8 p-6 bg-accent/5 border border-accent/20 rounded-xl">
+                <h3 className="font-semibold text-foreground mb-3">
+                  Udenfor telefontid?
+                </h3>
+                <p className="text-muted-foreground text-sm mb-4">
+                  Du er velkommen til at kontakte Mathias eller Anders direkte:
+                </p>
+                <div className="space-y-3">
+                  <a
+                    href="tel:+4530527487"
+                    className="flex items-center gap-3 p-3 bg-background rounded-lg hover:bg-secondary transition-colors"
+                  >
+                    <Phone className="w-4 h-4 text-accent" />
+                    <div>
+                      <div className="font-medium text-foreground text-sm">Mathias Wass Bolander</div>
+                      <div className="text-accent text-sm">+45 30 52 74 87</div>
+                    </div>
+                  </a>
+                  <a
+                    href="tel:+4522392027"
+                    className="flex items-center gap-3 p-3 bg-background rounded-lg hover:bg-secondary transition-colors"
+                  >
+                    <Phone className="w-4 h-4 text-accent" />
+                    <div>
+                      <div className="font-medium text-foreground text-sm">Anders Sabransky</div>
+                      <div className="text-accent text-sm">+45 22 39 20 27</div>
+                    </div>
+                  </a>
+                </div>
               </div>
 
               {/* Map Placeholder */}

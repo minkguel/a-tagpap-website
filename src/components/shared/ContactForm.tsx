@@ -34,22 +34,57 @@ const ContactForm = () => {
     e.preventDefault();
     setIsLoading(true);
 
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1500));
+    try {
+      // Prepare form data for Web3Forms
+      const formDataToSend = new FormData();
+      formDataToSend.append("access_key", import.meta.env.VITE_WEB3FORMS_ACCESS_KEY);
+      formDataToSend.append("subject", "Ny henvendelse fra A Tagpap & Søn's hjemmeside");
 
-    toast({
-      title: "Tak for din besked!",
-      description: "Vi vender tilbage hurtigst muligt.",
-    });
+      // Custom Danish greeting and message
+      formDataToSend.append("from_name", "A Tagpap & Søn Hjemmeside");
+      formDataToSend.append("replyto", formData.email);
+      formDataToSend.append("botcheck", ""); // Spam protection
 
-    setFormData({
-      name: "",
-      email: "",
-      phone: "",
-      message: "",
-      consent: false,
-    });
-    setIsLoading(false);
+      // Form fields with Danish labels
+      formDataToSend.append("Navn", formData.name);
+      formDataToSend.append("Email", formData.email);
+      formDataToSend.append("Telefon", formData.phone);
+      formDataToSend.append("Besked", formData.message);
+
+      // Submit to Web3Forms API
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formDataToSend,
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        toast({
+          title: "Tak for din besked!",
+          description: "Vi vender tilbage hurtigst muligt.",
+        });
+
+        // Reset form
+        setFormData({
+          name: "",
+          email: "",
+          phone: "",
+          message: "",
+          consent: false,
+        });
+      } else {
+        throw new Error("Form submission failed");
+      }
+    } catch (error) {
+      toast({
+        title: "Noget gik galt",
+        description: "Prøv venligst igen eller ring til os direkte.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (

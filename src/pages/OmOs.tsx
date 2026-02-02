@@ -31,7 +31,7 @@ const OmOs = () => {
   return (
     <Layout>
       <PageHero
-        badge="Om Os"
+        badge="Lidt om os"
         title="Professionelle Tageksperter"
         subtitle="Vi er en familieejet virksomhed med passion for kvalitetstagløsninger."
       />
@@ -55,7 +55,7 @@ const OmOs = () => {
                   Fra starten som en lille virksomhed er vi vokset til et team af dedikerede fagfolk, der deler den samme passion for godt håndværk. Vores rejse har været præget af hårdt arbejde, kontinuerlig læring og en urokkelig forpligtelse til vores kunder.
                 </p>
                 <p>
-                  Vores rejse fortsætter nu som A Tagpap & Søn. Med sønnens indtræden i virksomheden styrker vi vores fundament som familiefirma og bygger videre på den passion for kvalitet og personlig service, som har været vores kendetegn fra dag ét.
+                  Vores rejse fortsætter nu som A Tagpap & Søn (under opsætning). Med sønnens indtræden i virksomheden styrker vi vores fundament som familiefirma og bygger videre på den passion for kvalitet og personlig service, som har været vores kendetegn fra dag ét.
                 </p>
               </div>
             </div>

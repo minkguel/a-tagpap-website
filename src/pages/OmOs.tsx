@@ -63,7 +63,7 @@ const OmOs = () => {
               <div className="aspect-square bg-secondary rounded-2xl overflow-hidden">
                 <img
                   src="/about/omos.jpg"
-                  alt="A Tagpap & Søn team"
+                  alt="A Tagpap's team"
                   className="w-full h-full object-cover"
                 />
               </div>

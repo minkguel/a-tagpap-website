@@ -99,6 +99,17 @@ const Footer = () => {
                   </div>
                 </div>
               </li>
+              <li>
+                <a
+                  href={siteConfig.social.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-3 text-white/70 hover:text-accent transition-colors"
+                >
+                  <Facebook className="w-5 h-5 mt-0.5 flex-shrink-0" />
+                  <span>Facebook</span>
+                </a>
+              </li>
             </ul>
           </div>
         </div>

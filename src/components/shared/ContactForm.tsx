@@ -38,10 +38,10 @@ const ContactForm = () => {
       // Prepare form data for Web3Forms
       const formDataToSend = new FormData();
       formDataToSend.append("access_key", import.meta.env.VITE_WEB3FORMS_ACCESS_KEY);
-      formDataToSend.append("subject", "Ny henvendelse fra A Tagpap & Søn's hjemmeside");
+      formDataToSend.append("subject", "Ny henvendelse fra A Tagpap's hjemmeside");
 
       // Custom Danish greeting and message
-      formDataToSend.append("from_name", "A Tagpap & Søn Hjemmeside");
+      formDataToSend.append("from_name", "A Tagpap's Hjemmeside");
       formDataToSend.append("replyto", formData.email);
       formDataToSend.append("botcheck", ""); // Spam protection
 

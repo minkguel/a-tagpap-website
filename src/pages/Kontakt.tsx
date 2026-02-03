@@ -133,16 +133,19 @@ const Kontakt = () => {
                 </div>
               </div>
 
-              {/* Map Placeholder */}
+              {/* Google Maps */}
               <div className="mt-8 rounded-xl overflow-hidden border border-border">
-                <div className="aspect-video bg-secondary flex items-center justify-center">
-                  <div className="text-center">
-                    <MapPin className="w-12 h-12 text-muted-foreground/30 mx-auto mb-2" />
-                    <span className="text-muted-foreground text-sm">
-                      Kort kommer snart
-                    </span>
-                  </div>
-                </div>
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2268.8!2d11.5547!3d55.4314!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x464d1e8c8c8c8c8d%3A0x0!2sPedersborg%20Torv%205%2C%204180%20Sor%C3%B8!5e0!3m2!1sen!2sdk!4v1234567890"
+                  width="100%"
+                  height="400"
+                  style={{ border: 0 }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  title="A Tagpap ApS Location"
+                  className="w-full"
+                />
               </div>
             </div>
           </div>

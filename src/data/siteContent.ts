@@ -87,6 +87,12 @@ export const testimonials = [
 
 export const team = [
   {
+    name: "Rung-Arun Petersen",
+    role: "Kundeservice",
+    image: "/team/rung.jpg",
+    phone: `${siteConfig.phone}`
+  },
+  {
     name: "Anders Sabransky",
     role: "Tagdækker",
     image: "/team/anders.jpg",
@@ -107,12 +113,6 @@ export const team = [
     name: "Sergei Cheban",
     role: "Arbejdsmand",
     image: "/team/sergei.jpg"
-  },
-  {
-    name: "Rung-Arun Petersen",
-    role: "Kundeservice",
-    image: "/team/rung.jpg",
-    phone: `${siteConfig.phone}`
   }
 ];
 

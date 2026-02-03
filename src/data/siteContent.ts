@@ -2,7 +2,7 @@
 // Edit this file to update content across the website
 
 export const siteConfig = {
-  name: "A Tagpap & Søn ",
+  name: "A Tagpap ",
   tagline: "Professionelle Tageksperter",
   description: "Vi er specialister i tagpapløsninger af højeste kvalitet. Med mange års erfaring leverer vi professionelt håndværk til private og erhverv i hele Danmark.",
   phone: "+45 22 93 99 29",

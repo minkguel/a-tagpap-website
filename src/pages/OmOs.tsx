@@ -115,7 +115,7 @@ const OmOs = () => {
               Mød <span className="text-gradient-gold">holdet</span>
             </h2>
             <p className="text-muted-foreground text-lg">
-              Bag A Tagpap & Søn står et dedikeret team af fagfolk med mange års erfaring i branchen.
+              Bag A Tagpap står et dedikeret team af fagfolk med mange års erfaring i branchen.
             </p>
           </div>
 

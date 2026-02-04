@@ -1,10 +1,21 @@
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin, Facebook } from "lucide-react";
 import { navigation, siteConfig } from "@/data/siteContent";
 import logo from "@/assets/logo.jpg";
+import { getActivePhoneNumber } from "@/utils/phoneRouting";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const [activePhone, setActivePhone] = useState(getActivePhoneNumber());
+
+  useEffect(() => {
+    const updatePhoneNumber = () => {
+      setActivePhone(getActivePhoneNumber());
+    };
+    const interval = setInterval(updatePhoneNumber, 60000);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <footer className="bg-primary text-primary-foreground">
@@ -73,11 +84,11 @@ const Footer = () => {
             <ul className="space-y-4">
               <li>
                 <a
-                  href={`tel:${siteConfig.phone}`}
+                  href={`tel:${activePhone.number}`}
                   className="flex items-start gap-3 text-white/70 hover:text-accent transition-colors"
                 >
                   <Phone className="w-5 h-5 mt-0.5 flex-shrink-0" />
-                  <span>{siteConfig.phone}</span>
+                  <span>{activePhone.number}</span>
                 </a>
               </li>
               <li>

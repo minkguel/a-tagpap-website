@@ -1,9 +1,21 @@
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/data/siteContent";
+import { getActivePhoneNumber } from "@/utils/phoneRouting";
 
 const Hero = () => {
+  const [activePhone, setActivePhone] = useState(getActivePhoneNumber());
+
+  useEffect(() => {
+    const updatePhoneNumber = () => {
+      setActivePhone(getActivePhoneNumber());
+    };
+    const interval = setInterval(updatePhoneNumber, 60000);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background Image */}
@@ -47,7 +59,7 @@ const Hero = () => {
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
             </Link>
-            <a href={`tel:${siteConfig.phone}`}>
+            <a href={`tel:${activePhone.number}`}>
               <Button
                 size="lg"
                 variant="outline"

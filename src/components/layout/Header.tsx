@@ -5,10 +5,12 @@ import { Button } from "@/components/ui/button";
 import { navigation, siteConfig } from "@/data/siteContent";
 import logo from "@/assets/logo.jpg";
 import { cn } from "@/lib/utils";
+import { getActivePhoneNumber } from "@/utils/phoneRouting";
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activePhone, setActivePhone] = useState(getActivePhoneNumber());
   const location = useLocation();
 
   useEffect(() => {
@@ -17,6 +19,14 @@ const Header = () => {
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const updatePhoneNumber = () => {
+      setActivePhone(getActivePhoneNumber());
+    };
+    const interval = setInterval(updatePhoneNumber, 60000);
+    return () => clearInterval(interval);
   }, []);
 
   // Close menu on route change
@@ -79,7 +89,7 @@ const Header = () => {
           {/* CTA & Mobile Menu Toggle */}
           <div className="flex items-center gap-4">
             <a
-              href={`tel:${siteConfig.phone}`}
+              href={`tel:${activePhone.number}`}
               className="hidden md:flex items-center gap-2"
             >
               <Button
@@ -130,12 +140,12 @@ const Header = () => {
             </Link>
           ))}
           <a
-            href={`tel:${siteConfig.phone}`}
+            href={`tel:${activePhone.number}`}
             className="mt-4"
           >
             <Button className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">
               <Phone className="w-4 h-4 mr-2" />
-              {siteConfig.phone}
+              {activePhone.number}
             </Button>
           </a>
         </nav>

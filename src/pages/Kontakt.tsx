@@ -1,40 +1,64 @@
+import { useState, useEffect } from "react";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import PageHero from "@/components/shared/PageHero";
 import ContactForm from "@/components/shared/ContactForm";
 import { siteConfig } from "@/data/siteContent";
+import { getActivePhoneNumber, isOpeningHours } from "@/utils/phoneRouting";
 
-const contactInfo = [
-  {
-    icon: Phone,
-    title: "Telefon",
-    value: siteConfig.phone,
-    href: `tel:${siteConfig.phone}`,
-    description: "Ring til os i åbningstiden"
-  },
-  {
-    icon: Mail,
-    title: "Email",
-    value: siteConfig.email,
-    href: `mailto:${siteConfig.email}`,
-    description: "Vi svarer inden for 24 timer"
-  },
-  {
-    icon: MapPin,
-    title: "Adresse",
-    value: `${siteConfig.address.street}, ${siteConfig.address.city}`,
-    href: `https://maps.google.com/?q=${encodeURIComponent(`${siteConfig.address.street}, ${siteConfig.address.city}`)}`,
-    description: "Kom forbi til en snak"
-  },
-  {
-    icon: Clock,
-    title: "Telefontid",
-    value: "Man-Fre: 07:00-15:00",
-    description: "Vores mandskab arbejder hele ugen"
-  }
-];
 
 const Kontakt = () => {
+  // State for active phone number that updates based on time
+  const [activePhone, setActivePhone] = useState(getActivePhoneNumber());
+  const [isOpen, setIsOpen] = useState(isOpeningHours());
+
+  // Update phone number every minute to ensure it stays current
+  useEffect(() => {
+    const updatePhoneNumber = () => {
+      setActivePhone(getActivePhoneNumber());
+      setIsOpen(isOpeningHours());
+    };
+
+    // Update immediately
+    updatePhoneNumber();
+
+    // Set up interval to check every minute
+    const interval = setInterval(updatePhoneNumber, 60000); // 60000ms = 1 minute
+
+    return () => clearInterval(interval);
+  }, []);
+
+  const contactInfo = [
+    {
+      icon: Phone,
+      title: "Telefon",
+      value: activePhone.number,
+      href: `tel:${activePhone.number}`,
+      description: activePhone.description,
+      badge: isOpen ? "Åbent nu" : "Udenfor åbningstid"
+    },
+    {
+      icon: Mail,
+      title: "Email",
+      value: siteConfig.email,
+      href: `mailto:${siteConfig.email}`,
+      description: "Vi svarer inden for 24 timer"
+    },
+    {
+      icon: MapPin,
+      title: "Adresse",
+      value: `${siteConfig.address.street}, ${siteConfig.address.city}`,
+      href: `https://maps.google.com/?q=${encodeURIComponent(`${siteConfig.address.street}, ${siteConfig.address.city}`)}`,
+      description: "Kom forbi til en snak"
+    },
+    {
+      icon: Clock,
+      title: "Telefontid",
+      value: "Man-Fre: 08:00-15:00",
+      description: "Vores mandskab arbejder hele ugen"
+    }
+  ];
+
   return (
     <Layout>
       <PageHero
@@ -75,10 +99,20 @@ const Kontakt = () => {
                     <div className="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0">
                       <item.icon className="w-6 h-6 text-accent" />
                     </div>
-                    <div>
-                      <h3 className="font-semibold text-foreground mb-1">
-                        {item.title}
-                      </h3>
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2 mb-1">
+                        <h3 className="font-semibold text-foreground">
+                          {item.title}
+                        </h3>
+                        {item.badge && (
+                          <span className={`text-xs px-2 py-0.5 rounded-full ${isOpen
+                              ? 'bg-green-500/10 text-green-600 dark:text-green-400'
+                              : 'bg-orange-500/10 text-orange-600 dark:text-orange-400'
+                            }`}>
+                            {item.badge}
+                          </span>
+                        )}
+                      </div>
                       {item.href ? (
                         <a
                           href={item.href}
@@ -101,37 +135,39 @@ const Kontakt = () => {
                 ))}
               </div>
 
-              {/* Outside Phone Hours Contact */}
-              <div className="mt-8 p-6 bg-accent/5 border border-accent/20 rounded-xl">
-                <h3 className="font-semibold text-foreground mb-3">
-                  Udenfor telefontid?
-                </h3>
-                <p className="text-muted-foreground text-sm mb-4">
-                  Du er velkommen til at kontakte Mathias eller Anders direkte:
-                </p>
-                <div className="space-y-3">
-                  <a
-                    href="tel:+4530527487"
-                    className="flex items-center gap-3 p-3 bg-background rounded-lg hover:bg-secondary transition-colors"
-                  >
-                    <Phone className="w-4 h-4 text-accent" />
-                    <div>
-                      <div className="font-medium text-foreground text-sm">Mathias Wass Bolander</div>
-                      <div className="text-accent text-sm">+45 30 52 74 87</div>
-                    </div>
-                  </a>
-                  <a
-                    href="tel:+4522392027"
-                    className="flex items-center gap-3 p-3 bg-background rounded-lg hover:bg-secondary transition-colors"
-                  >
-                    <Phone className="w-4 h-4 text-accent" />
-                    <div>
-                      <div className="font-medium text-foreground text-sm">Anders Sabransky</div>
-                      <div className="text-accent text-sm">+45 22 39 20 27</div>
-                    </div>
-                  </a>
+              {/* Alternative Contact - Only show during opening hours */}
+              {isOpen && (
+                <div className="mt-8 p-6 bg-accent/5 border border-accent/20 rounded-xl">
+                  <h3 className="font-semibold text-foreground mb-3">
+                    Udenfor telefontid?
+                  </h3>
+                  <p className="text-muted-foreground text-sm mb-4">
+                    Du er velkommen til at kontakte Mathias eller Anders direkte:
+                  </p>
+                  <div className="space-y-3">
+                    <a
+                      href="tel:+4530527487"
+                      className="flex items-center gap-3 p-3 bg-background rounded-lg hover:bg-secondary transition-colors"
+                    >
+                      <Phone className="w-4 h-4 text-accent" />
+                      <div>
+                        <div className="font-medium text-foreground text-sm">Mathias Wass Bolander</div>
+                        <div className="text-accent text-sm">+45 30 52 74 87</div>
+                      </div>
+                    </a>
+                    <a
+                      href="tel:+4522392027"
+                      className="flex items-center gap-3 p-3 bg-background rounded-lg hover:bg-secondary transition-colors"
+                    >
+                      <Phone className="w-4 h-4 text-accent" />
+                      <div>
+                        <div className="font-medium text-foreground text-sm">Anders Sabransky</div>
+                        <div className="text-accent text-sm">+45 22 39 20 27</div>
+                      </div>
+                    </a>
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* Map Placeholder */}
               <div className="mt-8 rounded-xl overflow-hidden border border-border">
@@ -153,3 +189,4 @@ const Kontakt = () => {
 };
 
 export default Kontakt;
+

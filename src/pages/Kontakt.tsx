@@ -29,7 +29,7 @@ const contactInfo = [
   {
     icon: Clock,
     title: "Telefontid",
-    value: "Man-Fre: 07:00-15:00",
+    value: "Man-Fre: 08:00-15:00",
     description: "Vores mandskab arbejder hele ugen"
   }
 ];

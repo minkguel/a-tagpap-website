@@ -17,7 +17,7 @@
     content="A Tagpap er din lokale tagekspert med over 20 års erfaring. Vi tilbyder tagpapløsninger af højeste kvalitet til private og erhverv. Kontakt os og få et tilbud i dag!" />
   <meta name="author" content="A Tagpap ApS" />
   <meta name="keywords"
-    content="tagdækker, tagpap, tagdækning, listedækning, glatdækning, tagreparation, tagarbejde, Danmark, Sorø" />
+    content="tagdækker, tagpap, tagdækning, listedækning, glatdækning, tagreparation, tagarbejde, Danmark, Sorø, Sjælland" />
 
   <meta property="og:title" content="A Tagpap ApS | Professionelle Tageksperter" />
   <meta property="og:description"
@@ -32,11 +32,30 @@
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17926347656"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+    function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
 
     gtag('config', 'AW-17926347656');
+
+    // Event snippet for Indsend kundeformular (1) conversion page
+    function gtag_report_conversion(url) {
+      var callback = function () {
+        if (typeof (url) != 'undefined') {
+          window.location = url;
+        }
+      };
+      gtag('event', 'conversion', {
+        'send_to': 'AW-17926347656/71gbCLby6fYbEIi3-eNC',
+        'value': 1.0,
+        'currency': 'DKK',
+        'event_callback': callback
+      });
+      return false;
+    }
   </script>
+
+
+
 </head>
 
 <body>

@@ -60,6 +60,11 @@ const ContactForm = () => {
       const data = await response.json();
 
       if (data.success) {
+        // Track conversion in Google Ads
+        if (typeof window !== 'undefined' && (window as any).gtag_report_conversion) {
+          (window as any).gtag_report_conversion();
+        }
+
         toast({
           title: "Tak for din besked!",
           description: "Vi vender tilbage hurtigst muligt.",
@@ -155,7 +160,7 @@ const ContactForm = () => {
           className="mt-1 w-4 h-4 rounded border-gray-300 text-accent focus:ring-accent"
         />
         <Label htmlFor="consent" className="text-sm text-muted-foreground font-normal leading-tight cursor-pointer">
-          Jeg accepterer <a href="/privatlivspolitik" target="_blank" className="text-accent hover:underline">privatlivspolitikken</a> og giver samtykke til, at aTag ApS må opbevare og behandle mine oplysninger til at besvare min henvendelse.
+          Jeg accepterer <a href="/privatlivspolitik" target="_blank" className="text-accent hover:underline">privatlivspolitikken</a> og giver samtykke til, at A Tagpap ApS må opbevare og behandle mine oplysninger til at besvare min henvendelse.
         </Label>
       </div>
 

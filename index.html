@@ -36,26 +36,7 @@
     gtag('js', new Date());
 
     gtag('config', 'AW-17926347656');
-
-    // Event snippet for Indsend kundeformular (1) conversion page
-    function gtag_report_conversion(url) {
-      var callback = function () {
-        if (typeof (url) != 'undefined') {
-          window.location = url;
-        }
-      };
-      gtag('event', 'conversion', {
-        'send_to': 'AW-17926347656/71gbCLby6fYbEIi3-eNC',
-        'value': 1.0,
-        'currency': 'DKK',
-        'event_callback': callback
-      });
-      return false;
-    }
   </script>
-
-
-
 </head>
 
 <body>

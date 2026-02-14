@@ -60,11 +60,6 @@ const ContactForm = () => {
       const data = await response.json();
 
       if (data.success) {
-        // Track conversion in Google Ads
-        if (typeof window !== 'undefined' && (window as any).gtag_report_conversion) {
-          (window as any).gtag_report_conversion();
-        }
-
         toast({
           title: "Tak for din besked!",
           description: "Vi vender tilbage hurtigst muligt.",

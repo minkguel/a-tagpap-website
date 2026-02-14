@@ -25,6 +25,16 @@ const Kontakt = () => {
     // Set up interval to check every minute
     const interval = setInterval(updatePhoneNumber, 60000); // 60000ms = 1 minute
 
+    // Track page view in Google Ads
+    if (typeof window !== 'undefined' && (window as any).gtag) {
+      (window as any).gtag('event', 'page_view', {
+        page_title: 'Kontakt',
+        page_location: window.location.href,
+        page_path: '/kontakt',
+        send_to: 'AW-17926347656'
+      });
+    }
+
     return () => clearInterval(interval);
   }, []);
 

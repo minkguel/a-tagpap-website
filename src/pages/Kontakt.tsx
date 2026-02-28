@@ -4,26 +4,46 @@ import Layout from "@/components/layout/Layout";
 import PageHero from "@/components/shared/PageHero";
 import ContactForm from "@/components/shared/ContactForm";
 import { siteConfig } from "@/data/siteContent";
-import { getActivePhoneNumber, isOpeningHours } from "@/utils/phoneRouting";
+import { isOpeningHours } from "@/utils/phoneRouting";
+import useActivePhone from "@/hooks/useActivePhone";
 
 
 const Kontakt = () => {
-  // State for active phone number that updates based on time
-  const [activePhone, setActivePhone] = useState(getActivePhoneNumber());
+  const activePhone = useActivePhone();
   const [isOpen, setIsOpen] = useState(isOpeningHours());
 
-  // Update phone number every minute to ensure it stays current
+  // Keep isOpen in sync precisely at the hour boundary
   useEffect(() => {
-    const updatePhoneNumber = () => {
-      setActivePhone(getActivePhoneNumber());
+    const schedule = () => {
       setIsOpen(isOpeningHours());
+
+      const now = new Date();
+      const currentMinutes = now.getHours() * 60 + now.getMinutes();
+      const currentSeconds = now.getSeconds();
+      const currentMs = now.getMilliseconds();
+      const openingTime = 8 * 60;
+      const closingTime = 15 * 60;
+
+      let nextBoundaryMinutes: number;
+      if (currentMinutes < openingTime) {
+        nextBoundaryMinutes = openingTime;
+      } else if (currentMinutes < closingTime) {
+        nextBoundaryMinutes = closingTime;
+      } else {
+        nextBoundaryMinutes = openingTime + 24 * 60;
+      }
+
+      const msUntilBoundary =
+        (nextBoundaryMinutes - currentMinutes) * 60 * 1000
+        - currentSeconds * 1000
+        - currentMs
+        + 500;
+
+      timeout = setTimeout(schedule, msUntilBoundary);
     };
 
-    // Update immediately
-    updatePhoneNumber();
-
-    // Set up interval to check every minute
-    const interval = setInterval(updatePhoneNumber, 60000); // 60000ms = 1 minute
+    let timeout: ReturnType<typeof setTimeout>;
+    schedule();
 
     // Track page view in Google Ads
     if (typeof window !== 'undefined' && (window as any).gtag) {
@@ -35,7 +55,7 @@ const Kontakt = () => {
       });
     }
 
-    return () => clearInterval(interval);
+    return () => clearTimeout(timeout);
   }, []);
 
   const contactInfo = [

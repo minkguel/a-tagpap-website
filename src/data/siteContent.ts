@@ -157,16 +157,31 @@ export const projects = [
   { id: 19, category: ["listedaekning"], images: ["/projects/listedaekning/listedaekning12.jpg"] },
   { id: 20, category: ["listedaekning"], images: ["/projects/listedaekning/listedaekning13.jpg"] },
 
-  // Glatdækning projects (2 images)
+  // Glatdækning projects (7 images)
   { id: 21, category: ["glatdaekning"], images: ["/projects/glatdaekning/glatdaekning.jpg"] },
   { id: 22, category: ["glatdaekning"], images: ["/projects/glatdaekning/glatdaekning2.jpg"] },
+  { id: 31, category: ["glatdaekning"], images: ["/projects/glatdaekning/glatdaekning3.jpg"] },
+  { id: 32, category: ["glatdaekning"], images: ["/projects/glatdaekning/glatdaekning4.jpg"] },
+  { id: 33, category: ["glatdaekning"], images: ["/projects/glatdaekning/glatdaekning5.jpg"] },
+  { id: 34, category: ["glatdaekning"], images: ["/projects/glatdaekning/glatdaekning6.jpg"] },
+  { id: 35, category: ["glatdaekning"], images: ["/projects/glatdaekning/glatdaekning7.jpg"] },
 
-  // Sedumtag projects (1 image)
+  // Sedumtag projects (6 images)
   { id: 23, category: ["sedumtag"], images: ["/projects/sedumtag/sedumtag.jpg"] },
+  { id: 24, category: ["sedumtag"], images: ["/projects/sedumtag/sedumtag2.jpg"] },
+  { id: 25, category: ["sedumtag"], images: ["/projects/sedumtag/sedumtag3.jpg"] },
+  { id: 26, category: ["sedumtag"], images: ["/projects/sedumtag/sedumtag4.jpg"] },
+  { id: 27, category: ["sedumtag"], images: ["/projects/sedumtag/sedumtag5.jpg"] },
+  { id: 28, category: ["sedumtag"], images: ["/projects/sedumtag/sedumtag6.jpg"] },
 
-  // Tagisolering projects (1 image)
-  { id: 24, category: ["tagisolering"], images: ["/projects/tagisolering/tagisolering.jpg"] },
+  // Tagisolering projects (6 images)
+  { id: 29, category: ["tagisolering"], images: ["/projects/tagisolering/tagisolering.jpg"] },
+  { id: 36, category: ["tagisolering"], images: ["/projects/tagisolering/tagisolering2.jpg"] },
+  { id: 37, category: ["tagisolering"], images: ["/projects/tagisolering/tagisolering3.jpg"] },
+  { id: 38, category: ["tagisolering"], images: ["/projects/tagisolering/tagisolering4.jpg"] },
+  { id: 39, category: ["tagisolering"], images: ["/projects/tagisolering/tagisolering5.jpg"] },
+  { id: 40, category: ["tagisolering"], images: ["/projects/tagisolering/tagisolering6.jpg"] },
 
   // Tagservice projects (1 image)
-  { id: 25, category: ["tagservice"], images: ["/projects/tagservice/tagservice.jpg"] }
+  { id: 41, category: ["tagservice"], images: ["/projects/tagservice/tagservice.jpg"] }
 ];

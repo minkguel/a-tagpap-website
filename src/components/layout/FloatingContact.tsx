@@ -1,20 +1,11 @@
-import { useState, useEffect } from "react";
 import { Phone, MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 import { siteConfig } from "@/data/siteContent";
 import { cn } from "@/lib/utils";
-import { getActivePhoneNumber } from "@/utils/phoneRouting";
+import useActivePhone from "@/hooks/useActivePhone";
 
 const FloatingContact = () => {
-  const [activePhone, setActivePhone] = useState(getActivePhoneNumber());
-
-  useEffect(() => {
-    const updatePhoneNumber = () => {
-      setActivePhone(getActivePhoneNumber());
-    };
-    const interval = setInterval(updatePhoneNumber, 60000);
-    return () => clearInterval(interval);
-  }, []);
+  const activePhone = useActivePhone();
 
   return (
     <div className="fixed bottom-6 right-6 z-40 flex flex-col gap-3">

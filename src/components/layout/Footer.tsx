@@ -1,21 +1,12 @@
-import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin, Facebook } from "lucide-react";
 import { navigation, siteConfig } from "@/data/siteContent";
 import logo from "@/assets/logo.jpg";
-import { getActivePhoneNumber } from "@/utils/phoneRouting";
+import useActivePhone from "@/hooks/useActivePhone";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
-  const [activePhone, setActivePhone] = useState(getActivePhoneNumber());
-
-  useEffect(() => {
-    const updatePhoneNumber = () => {
-      setActivePhone(getActivePhoneNumber());
-    };
-    const interval = setInterval(updatePhoneNumber, 60000);
-    return () => clearInterval(interval);
-  }, []);
+  const activePhone = useActivePhone();
 
   return (
     <footer className="bg-primary text-primary-foreground">

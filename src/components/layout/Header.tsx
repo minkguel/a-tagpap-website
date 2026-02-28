@@ -5,12 +5,12 @@ import { Button } from "@/components/ui/button";
 import { navigation, siteConfig } from "@/data/siteContent";
 import logo from "@/assets/logo.jpg";
 import { cn } from "@/lib/utils";
-import { getActivePhoneNumber } from "@/utils/phoneRouting";
+import useActivePhone from "@/hooks/useActivePhone";
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activePhone, setActivePhone] = useState(getActivePhoneNumber());
+  const activePhone = useActivePhone();
   const location = useLocation();
 
   useEffect(() => {
@@ -19,14 +19,6 @@ const Header = () => {
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    const updatePhoneNumber = () => {
-      setActivePhone(getActivePhoneNumber());
-    };
-    const interval = setInterval(updatePhoneNumber, 60000);
-    return () => clearInterval(interval);
   }, []);
 
   // Close menu on route change

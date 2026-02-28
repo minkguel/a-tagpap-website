@@ -1,20 +1,11 @@
-import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/data/siteContent";
-import { getActivePhoneNumber } from "@/utils/phoneRouting";
+import useActivePhone from "@/hooks/useActivePhone";
 
 const CTA = () => {
-  const [activePhone, setActivePhone] = useState(getActivePhoneNumber());
-
-  useEffect(() => {
-    const updatePhoneNumber = () => {
-      setActivePhone(getActivePhoneNumber());
-    };
-    const interval = setInterval(updatePhoneNumber, 60000);
-    return () => clearInterval(interval);
-  }, []);
+  const activePhone = useActivePhone();
 
   return (
     <section className="section-padding bg-primary relative overflow-hidden">
@@ -50,7 +41,7 @@ const CTA = () => {
                 className="border-white/30 bg-white/10 text-white hover:bg-white/20 text-base px-8 py-6"
               >
                 <Phone className="mr-2 w-5 h-5" />
-                {activePhone.number}
+                Ring nu – {activePhone.number}
               </Button>
             </a>
           </div>
